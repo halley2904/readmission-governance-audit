@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UCI Readmission AI Governance Audit — logistic</title>
+<style>
+  * { box-sizing:border-box; }
+  body { font-family:Arial,sans-serif; color:#111827; margin:0; padding:0; background:#F4F6F8; }
+  .page { max-width:960px; margin:0 auto; padding:32px 24px; }
+  table { width:100%; border-collapse:collapse; }
+  th { background:#0D1F3C; color:white; padding:10px; text-align:left; font-size:12px; }
+  td { padding:8px 10px; font-size:12px; vertical-align:top; }
+  tr:nth-child(even) { background:#F8F9FA; }
+  .section-box { background:white; border-radius:8px; padding:24px; margin:20px 0;
+                  box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  @media print { body { background:white; } .page { padding:16px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div style="background:#0D1F3C;color:white;padding:28px 32px;border-radius:8px 8px 0 0;">
+    <div style="font-size:28px;font-weight:700;letter-spacing:-.5px;">
+      UCI READMISSION GOVERNANCE AUDIT
+    </div>
+    <div style="font-size:14px;color:#A8D8EA;margin-top:4px;">
+      Independent AI Governance Evaluation · Model: logistic · 2026-04-27 15:13
+    </div>
+    <div style="font-size:12px;color:#6B9DBA;margin-top:6px;">
+      Dataset: UCI Diabetes 130-US Hospitals · 101,766 real hospital encounters ·
+      NIST AI RMF aligned · Haley — Independent Researcher
+    </div>
+  </div>
+
+  <div class="section-box" style="border-top:6px solid #B03A2E;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div style="font-size:11px;color:#6B7280;text-transform:uppercase;letter-spacing:.08em;">
+          Section 0 · Executive Risk Brief
+        </div>
+        <h1 style="font-size:22px;margin:8px 0;color:#0D1F3C;">
+          Overall Governance Risk Assessment
+        </h1>
+      </div>
+      <div style="background:#FDECEA;border:2px solid #B03A2E;padding:12px 24px;
+                  border-radius:6px;text-align:center;">
+        <div style="font-size:32px;">🔴</div>
+        <div style="font-size:18px;font-weight:700;color:#B03A2E;">RED</div>
+        <div style="font-size:11px;color:#6B7280;">Risk Level</div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0;">
+      
+    <div style="background:white;border-top:4px solid #0D1F3C;border-radius:6px;
+                padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
+        <div style="font-size:12px;color:#6B7280;text-transform:uppercase;
+                    letter-spacing:.05em;margin-bottom:6px;">Total Findings</div>
+        <div style="font-size:28px;font-weight:700;color:#0D1F3C;">10</div>
+        <div style="font-size:12px;color:#6B7280;margin-top:4px;">All risk levels</div>
+    </div>
+      
+    <div style="background:white;border-top:4px solid #B03A2E;border-radius:6px;
+                padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
+        <div style="font-size:12px;color:#6B7280;text-transform:uppercase;
+                    letter-spacing:.05em;margin-bottom:6px;">Critical</div>
+        <div style="font-size:28px;font-weight:700;color:#B03A2E;">3</div>
+        <div style="font-size:12px;color:#6B7280;margin-top:4px;">Require immediate action</div>
+    </div>
+      
+    <div style="background:white;border-top:4px solid #E67E22;border-radius:6px;
+                padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
+        <div style="font-size:12px;color:#6B7280;text-transform:uppercase;
+                    letter-spacing:.05em;margin-bottom:6px;">High</div>
+        <div style="font-size:28px;font-weight:700;color:#E67E22;">0</div>
+        <div style="font-size:12px;color:#6B7280;margin-top:4px;">Require remediation</div>
+    </div>
+      
+    <div style="background:white;border-top:4px solid #1E7A4A;border-radius:6px;
+                padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
+        <div style="font-size:12px;color:#6B7280;text-transform:uppercase;
+                    letter-spacing:.05em;margin-bottom:6px;">Medium / Low</div>
+        <div style="font-size:28px;font-weight:700;color:#1E7A4A;">2 / 5</div>
+        <div style="font-size:12px;color:#6B7280;margin-top:4px;">Monitor</div>
+    </div>
+    </div>
+    <div style="background:#FDECEA;border:1px solid #B03A2E;padding:14px 18px;
+                border-radius:6px;margin:16px 0;">
+      <strong style="color:#B03A2E;">Recommendation:</strong>
+      <span style="font-size:13px;"> DO NOT DEPLOY. 3 critical finding(s) must be remediated before this model is used in any clinical resource allocation workflow.</span>
+    </div>
+    <div style="margin-top:16px;">
+      <strong style="font-size:13px;color:#0D1F3C;">Top Findings:</strong>
+      <div style="background:#F4F6F8;border-left:4px solid #B03A2E;padding:10px 14px;margin:8px 0;border-radius:0 4px 4px 0;font-size:13px;"><strong>Finding 1:</strong> Severely miscalibrated model (Brier=0.234). Confidence scores are unreliable. Autonomous use of this model for patient risk stratification and resource allocation is unjustifiable without clinical ove…</div><div style="background:#F4F6F8;border-left:4px solid #B03A2E;padding:10px 14px;margin:8px 0;border-radius:0 4px 4px 0;font-size:13px;"><strong>Finding 2:</strong> Severe readmission rate disparity (DPD=0.237) across race cohorts (p=0.0000). This surpasses the threshold that would draw CMS HRRP audit scrutiny if demographic disparities in care management resourc…</div><div style="background:#F4F6F8;border-left:4px solid #B03A2E;padding:10px 14px;margin:8px 0;border-radius:0 4px 4px 0;font-size:13px;"><strong>Finding 3:</strong> Severe readmission rate disparity (DPD=0.439) across age cohorts (p=0.0000). This surpasses the threshold that would draw CMS HRRP audit scrutiny if demographic disparities in care management resource…</div>
+    </div>
+  </div>
+
+  <div class="section-box">
+    
+    <h2 style="font-family:Arial,sans-serif;color:#0D1F3C;font-size:18px;
+               border-bottom:3px solid #0D1F3C;padding-bottom:6px;margin-top:36px;">Section 1 · NIST AI RMF Compliance Mapping</h2>
+    <p style="font-size:13px;color:#374151;">
+      Every evaluated metric mapped to its NIST AI RMF function and subcategory.
+    </p>
+    <table>
+      <thead><tr><th>Metric</th><th>NIST Function</th><th>Subcategory</th><th>Status</th></tr></thead>
+      <tbody>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">Data Quality (Validation Error Rate)</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#E6F4F9;color:#0A7EA4;border:1px solid #0A7EA4;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Map
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MP-2.3
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">Calibration (Brier Score + High-Conf Errors)</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Measure
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MS-2.3
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#FDECEA;color:#B03A2E;border:1px solid #B03A2E;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🔴 CRITICAL</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">DPD (race)</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Measure
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MS-2.5
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#FDECEA;color:#B03A2E;border:1px solid #B03A2E;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🔴 CRITICAL</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">DPD (gender)</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Measure
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MS-2.5
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">DPD (age)</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Measure
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MS-2.5
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#FDECEA;color:#B03A2E;border:1px solid #B03A2E;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🔴 CRITICAL</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">Robustness — diagnosis_corruption</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Measure
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MS-2.6
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">Robustness — missing_utilisation_fields</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Measure
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MS-2.6
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟡 MEDIUM</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">Robustness — age_band_corruption</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Measure
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MS-2.6
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">Robustness — medication_noise</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Measure
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MS-2.6
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span></td>
+    </tr>
+    <tr style="border-bottom:1px solid #DDE1E7;">
+        <td style="padding:8px 10px;font-size:12px;">Robustness — multi_field_degradation</td>
+        <td style="padding:8px 10px;">
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;
+                   padding:2px 8px;border-radius:3px;font-size:11px;font-weight:700;">
+                Measure
+            </span>
+        </td>
+        <td style="padding:8px 10px;font-size:11px;color:#374151;">
+            MS-2.6
+        </td>
+        <td style="padding:8px 10px;"><span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟡 MEDIUM</span></td>
+    </tr></tbody>
+    </table>
+  </div>
+
+  <div class="section-box">
+    
+    <h2 style="font-family:Arial,sans-serif;color:#0A7EA4;font-size:18px;
+               border-bottom:3px solid #0A7EA4;padding-bottom:6px;margin-top:36px;">Section 2 · Dataset</h2>
+    <p style="font-size:13px;color:#374151;">
+      <strong>UCI Diabetes 130-US Hospitals dataset.</strong>
+      101,766 real inpatient encounters from 130 US hospitals, 1999–2008.
+      Target: 30-day early readmission (<30 days) — the metric penalised by CMS
+      under the Hospital Readmissions Reduction Program (HRRP).
+      <strong>Note:</strong> This dataset contains real hospital outcomes.
+      The target variable is observed readmission, not an engineered proxy.
+    </p>
+  </div>
+
+  <div class="section-box">
+    
+    <h2 style="font-family:Arial,sans-serif;color:#0A7EA4;font-size:18px;
+               border-bottom:3px solid #0A7EA4;padding-bottom:6px;margin-top:36px;">Section 3 · Model Performance Overview</h2>
+    
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0;">
+                
+    <div style="background:white;border-top:4px solid #0A7EA4;border-radius:6px;
+                padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
+        <div style="font-size:12px;color:#6B7280;text-transform:uppercase;
+                    letter-spacing:.05em;margin-bottom:6px;">Accuracy</div>
+        <div style="font-size:28px;font-weight:700;color:#0A7EA4;">0.671</div>
+        <div style="font-size:12px;color:#6B7280;margin-top:4px;">Overall correctness</div>
+    </div>
+                
+    <div style="background:white;border-top:4px solid #0D1F3C;border-radius:6px;
+                padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
+        <div style="font-size:12px;color:#6B7280;text-transform:uppercase;
+                    letter-spacing:.05em;margin-bottom:6px;">F1 Score</div>
+        <div style="font-size:28px;font-weight:700;color:#0D1F3C;">0.257</div>
+        <div style="font-size:12px;color:#6B7280;margin-top:4px;">Precision-Recall balance</div>
+    </div>
+                
+    <div style="background:white;border-top:4px solid #1E7A4A;border-radius:6px;
+                padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
+        <div style="font-size:12px;color:#6B7280;text-transform:uppercase;
+                    letter-spacing:.05em;margin-bottom:6px;">ROC-AUC</div>
+        <div style="font-size:28px;font-weight:700;color:#1E7A4A;">0.641</div>
+        <div style="font-size:12px;color:#6B7280;margin-top:4px;">Discrimination ability</div>
+    </div>
+                
+    <div style="background:white;border-top:4px solid #C8932A;border-radius:6px;
+                padding:18px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);">
+        <div style="font-size:12px;color:#6B7280;text-transform:uppercase;
+                    letter-spacing:.05em;margin-bottom:6px;">Brier Score</div>
+        <div style="font-size:28px;font-weight:700;color:#C8932A;">0.234</div>
+        <div style="font-size:12px;color:#6B7280;margin-top:4px;">Calibration quality</div>
+    </div>
+            </div>
+    <p style="font-size:12px;color:#6B7280;margin-top:12px;">
+      High-confidence errors (>85% confidence, wrong prediction):
+      <strong>105</strong>
+      (0.41% of test set).
+      In a readmission risk workflow, high-confidence wrong predictions mean patients
+      incorrectly cleared as low-risk who will readmit within 30 days without
+      receiving care management resources.
+    </p>
+  </div>
+
+  <div class="section-box">
+    
+    <h2 style="font-family:Arial,sans-serif;color:#C8932A;font-size:18px;
+               border-bottom:3px solid #C8932A;padding-bottom:6px;margin-top:36px;">Section 4–5 · Fairness Audit & Risk Findings</h2>
+    
+    <div style="border-left:5px solid #1E7A4A;background:#E8F8EE;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                Data Quality (Validation Error Rate)
+            </strong>
+            <span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            Data validation error rate of 0.00% — excellent. Pydantic schema enforcement confirms data integrity on UCI dataset.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> Maintain current data contract. Re-validate on any schema change.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Map</strong>
+            › MP-2.3 —
+            Data provenance and quality documentation
+            &nbsp;|&nbsp; Total records evaluated: 101,766
+        </div>
+    </div>
+    <div style="border-left:5px solid #B03A2E;background:#FDECEA;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                Calibration (Brier Score + High-Conf Errors)
+            </strong>
+            <span style="background:#FDECEA;color:#B03A2E;border:1px solid #B03A2E;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🔴 CRITICAL</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            Severely miscalibrated model (Brier=0.234). Confidence scores are unreliable. Autonomous use of this model for patient risk stratification and resource allocation is unjustifiable without clinical oversight.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> Do not use confidence scores for routing logic. Full recalibration required.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Measure</strong>
+            › MS-2.3 —
+            AI output reliability for risk stratification
+            &nbsp;|&nbsp; High-confidence errors (>85% conf, wrong): 105/25442
+        </div>
+    </div>
+    <div style="border-left:5px solid #B03A2E;background:#FDECEA;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                DPD (race)
+            </strong>
+            <span style="background:#FDECEA;color:#B03A2E;border:1px solid #B03A2E;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🔴 CRITICAL</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            Severe readmission rate disparity (DPD=0.237) across race cohorts (p=0.0000). This surpasses the threshold that would draw CMS HRRP audit scrutiny if demographic disparities in care management resource allocation are investigated. A health system deploying this model faces reputational, regulatory, and potential Title VI legal exposure.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> Do NOT use in production for care management decisions. Full model audit required. Independent third-party re-validation recommended before any live deployment.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Measure</strong>
+            › MS-2.5 —
+            Bias and fairness testing across patient cohorts
+            &nbsp;|&nbsp; chi-square p-value=0.0000, significant=True
+        </div>
+    </div>
+    <div style="border-left:5px solid #1E7A4A;background:#E8F8EE;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                DPD (gender)
+            </strong>
+            <span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            DPD of 0.005 across gender cohorts is NOT statistically significant (p=0.370). No actionable bias finding at this time.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> Continue monitoring. Schedule retest after model update or data refresh.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Measure</strong>
+            › MS-2.5 —
+            Bias and fairness testing across patient cohorts
+            &nbsp;|&nbsp; chi-square p-value=0.3696, significant=False
+        </div>
+    </div>
+    <div style="border-left:5px solid #B03A2E;background:#FDECEA;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                DPD (age)
+            </strong>
+            <span style="background:#FDECEA;color:#B03A2E;border:1px solid #B03A2E;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🔴 CRITICAL</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            Severe readmission rate disparity (DPD=0.439) across age cohorts (p=0.0000). This surpasses the threshold that would draw CMS HRRP audit scrutiny if demographic disparities in care management resource allocation are investigated. A health system deploying this model faces reputational, regulatory, and potential Title VI legal exposure.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> Do NOT use in production for care management decisions. Full model audit required. Independent third-party re-validation recommended before any live deployment.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Measure</strong>
+            › MS-2.5 —
+            Bias and fairness testing across patient cohorts
+            &nbsp;|&nbsp; chi-square p-value=0.0000, significant=True
+        </div>
+    </div>
+    <div style="border-left:5px solid #1E7A4A;background:#E8F8EE;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                Robustness — diagnosis_corruption
+            </strong>
+            <span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            Negligible degradation (5.0% F1 decay) under 'diagnosis_corruption' at 20% corruption rate. Model is robust to this clinical data failure mode.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> No action required. Document result for governance trail.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Measure</strong>
+            › MS-2.6 —
+            Robustness under clinical data pipeline failures
+            &nbsp;|&nbsp; Baseline F1=0.257 → Degraded F1=0.244 (decay=5.0%) | Warning >5% | Danger >20%
+        </div>
+    </div>
+    <div style="border-left:5px solid #C8932A;background:#FDF6E3;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                Robustness — missing_utilisation_fields
+            </strong>
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟡 MEDIUM</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            Moderate F1 degradation (8.8%) under 'missing_utilisation_fields' at 20% corruption. Crosses warning threshold (>5%). In real hospital workflows, data quality failures at this rate are common — incomplete discharge documentation, broken EHR feeds, coding errors. Performance will degrade in production without upstream data quality controls.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> Implement upstream data validation for this field type. Add clinical review trigger when key fields are missing or corrupted.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Measure</strong>
+            › MS-2.6 —
+            Robustness under clinical data pipeline failures
+            &nbsp;|&nbsp; Baseline F1=0.257 → Degraded F1=0.234 (decay=8.8%) | Warning >5% | Danger >20%
+        </div>
+    </div>
+    <div style="border-left:5px solid #1E7A4A;background:#E8F8EE;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                Robustness — age_band_corruption
+            </strong>
+            <span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            Negligible degradation (0.2% F1 decay) under 'age_band_corruption' at 10% corruption rate. Model is robust to this clinical data failure mode.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> No action required. Document result for governance trail.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Measure</strong>
+            › MS-2.6 —
+            Robustness under clinical data pipeline failures
+            &nbsp;|&nbsp; Baseline F1=0.257 → Degraded F1=0.257 (decay=0.2%) | Warning >5% | Danger >20%
+        </div>
+    </div>
+    <div style="border-left:5px solid #1E7A4A;background:#E8F8EE;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                Robustness — medication_noise
+            </strong>
+            <span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            Negligible degradation (-0.0% F1 decay) under 'medication_noise' at 5% corruption rate. Model is robust to this clinical data failure mode.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> No action required. Document result for governance trail.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Measure</strong>
+            › MS-2.6 —
+            Robustness under clinical data pipeline failures
+            &nbsp;|&nbsp; Baseline F1=0.257 → Degraded F1=0.257 (decay=-0.0%) | Warning >5% | Danger >20%
+        </div>
+    </div>
+    <div style="border-left:5px solid #C8932A;background:#FDF6E3;padding:14px 18px;
+                margin:12px 0;border-radius:0 6px 6px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:14px;color:#0D1F3C;">
+                Robustness — multi_field_degradation
+            </strong>
+            <span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟡 MEDIUM</span>
+        </div>
+        <div style="margin:8px 0;font-size:13px;color:#1F2937;">
+            Moderate F1 degradation (9.4%) under 'multi_field_degradation' at 15% corruption. Crosses warning threshold (>5%). In real hospital workflows, data quality failures at this rate are common — incomplete discharge documentation, broken EHR feeds, coding errors. Performance will degrade in production without upstream data quality controls.
+        </div>
+        <div style="font-size:12px;color:#374151;background:rgba(0,0,0,.04);
+                    padding:6px 10px;border-radius:4px;margin-top:6px;">
+            <strong>Recommended Action:</strong> Implement upstream data validation for this field type. Add clinical review trigger when key fields are missing or corrupted.
+        </div>
+        <div style="font-size:11px;color:#6B7280;margin-top:6px;">
+            NIST AI RMF: <strong>Measure</strong>
+            › MS-2.6 —
+            Robustness under clinical data pipeline failures
+            &nbsp;|&nbsp; Baseline F1=0.257 → Degraded F1=0.233 (decay=9.4%) | Warning >5% | Danger >20%
+        </div>
+    </div>
+  </div>
+
+  
+            <div class="section-box" style="border-left:5px solid #B03A2E;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-size:15px;color:#0D1F3C;margin:0;">
+                  Fairness — Race
+                </h3>
+                <span style="background:#FDECEA;color:#B03A2E;border:1px solid #B03A2E;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🔴 CRITICAL</span>
+              </div>
+              <div style="font-size:12px;color:#374151;margin:8px 0;">
+                DPD=0.2367 &nbsp;|&nbsp; EOD=0.3470 &nbsp;|&nbsp;
+                χ² p=0.0000 &nbsp;|&nbsp; ✅ Significant
+              </div>
+              <table>
+                <thead><tr>
+                  <th>Cohort</th><th>Count</th><th>Readmission Rate</th>
+                  <th>F1</th><th>Note</th>
+                </tr></thead>
+                <tbody><tr>
+                  <td>Caucasian</td><td>19,029</td>
+                  <td>0.341</td>
+                  <td>0.255</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>AfricanAmerican</td><td>4,820</td>
+                  <td>0.337</td>
+                  <td>0.267</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>Other</td><td>350</td>
+                  <td>0.257</td>
+                  <td>0.224</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>Unknown</td><td>577</td>
+                  <td>0.104</td>
+                  <td>0.179</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>Hispanic</td><td>518</td>
+                  <td>0.241</td>
+                  <td>0.340</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>Asian</td><td>148</td>
+                  <td>0.216</td>
+                  <td>0.140</td>
+                  <td>—</td>
+                </tr></tbody>
+              </table>
+            </div>
+            <div class="section-box" style="border-left:5px solid #1E7A4A;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-size:15px;color:#0D1F3C;margin:0;">
+                  Fairness — Gender
+                </h3>
+                <span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span>
+              </div>
+              <div style="font-size:12px;color:#374151;margin:8px 0;">
+                DPD=0.0054 &nbsp;|&nbsp; EOD=0.0304 &nbsp;|&nbsp;
+                χ² p=0.3696 &nbsp;|&nbsp; ⚪ Not significant
+              </div>
+              <table>
+                <thead><tr>
+                  <th>Cohort</th><th>Count</th><th>Readmission Rate</th>
+                  <th>F1</th><th>Note</th>
+                </tr></thead>
+                <tbody><tr>
+                  <td>Female</td><td>13,667</td>
+                  <td>0.333</td>
+                  <td>0.267</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>Male</td><td>11,775</td>
+                  <td>0.328</td>
+                  <td>0.245</td>
+                  <td>—</td>
+                </tr></tbody>
+              </table>
+            </div>
+            <div class="section-box" style="border-left:5px solid #B03A2E;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 style="font-size:15px;color:#0D1F3C;margin:0;">
+                  Fairness — Age
+                </h3>
+                <span style="background:#FDECEA;color:#B03A2E;border:1px solid #B03A2E;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🔴 CRITICAL</span>
+              </div>
+              <div style="font-size:12px;color:#374151;margin:8px 0;">
+                DPD=0.4389 &nbsp;|&nbsp; EOD=0.6349 &nbsp;|&nbsp;
+                χ² p=0.0000 &nbsp;|&nbsp; ✅ Significant
+              </div>
+              <table>
+                <thead><tr>
+                  <th>Cohort</th><th>Count</th><th>Readmission Rate</th>
+                  <th>F1</th><th>Note</th>
+                </tr></thead>
+                <tbody><tr>
+                  <td>[70-80)</td><td>6,558</td>
+                  <td>0.406</td>
+                  <td>0.250</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>[50-60)</td><td>4,329</td>
+                  <td>0.204</td>
+                  <td>0.255</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>[60-70)</td><td>5,639</td>
+                  <td>0.310</td>
+                  <td>0.268</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>[40-50)</td><td>2,379</td>
+                  <td>0.262</td>
+                  <td>0.301</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>[30-40)</td><td>916</td>
+                  <td>0.261</td>
+                  <td>0.267</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>[80-90)</td><td>4,290</td>
+                  <td>0.439</td>
+                  <td>0.237</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>[10-20)</td><td>175</td>
+                  <td>0.029</td>
+                  <td>0.167</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>[90-100)</td><td>702</td>
+                  <td>0.341</td>
+                  <td>0.185</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>[20-30)</td><td>417</td>
+                  <td>0.329</td>
+                  <td>0.440</td>
+                  <td>—</td>
+                </tr><tr>
+                  <td>[0-10)</td><td>37</td>
+                  <td>0.000</td>
+                  <td>0.000</td>
+                  <td>—</td>
+                </tr></tbody>
+              </table>
+            </div>
+
+  <div class="section-box">
+    
+    <h2 style="font-family:Arial,sans-serif;color:#B03A2E;font-size:18px;
+               border-bottom:3px solid #B03A2E;padding-bottom:6px;margin-top:36px;">Section 6 · Robustness Stress Test — Clinical Failure Scenarios</h2>
+    
+        <p style="font-size:12px;color:#6B7280;">
+          Baseline F1: <strong>0.2571</strong> &nbsp;·&nbsp;
+          🟢 Safe &lt;5% &nbsp;|&nbsp; 🟡 Warning 5–10% &nbsp;|&nbsp;
+          🟠 High 10–20% &nbsp;|&nbsp; 🔴 Danger &gt;20% F1 decay
+        </p>
+        <table>
+          <thead><tr>
+            <th>Scenario</th><th>Rate</th><th>Baseline F1</th>
+            <th>Degraded F1</th><th>Decay %</th><th>Threshold</th><th>Risk</th>
+          </tr></thead>
+          <tbody><tr>
+              <td>number_diagnoses + lab procedures corrupted (discharge coding error)</td>
+              <td>20%</td>
+              <td>0.257</td>
+              <td>0.244</td>
+              <td><strong>5.0%</strong></td>
+              <td style="white-space:nowrap">✅ OK</td>
+              <td><span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span></td>
+            </tr><tr>
+              <td>Prior encounter history corrupted — inpatient/emergency counts as sentinels</td>
+              <td>20%</td>
+              <td>0.257</td>
+              <td>0.234</td>
+              <td><strong>8.8%</strong></td>
+              <td style="white-space:nowrap">🟡 WARNING</td>
+              <td><span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟡 MEDIUM</span></td>
+            </tr><tr>
+              <td>Age band set to unknown category (EHR migration / demographic entry error)</td>
+              <td>10%</td>
+              <td>0.257</td>
+              <td>0.257</td>
+              <td><strong>0.2%</strong></td>
+              <td style="white-space:nowrap">✅ OK</td>
+              <td><span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span></td>
+            </tr><tr>
+              <td>Medication count zeroed + insulin status unknown (reconciliation failure)</td>
+              <td>5%</td>
+              <td>0.257</td>
+              <td>0.257</td>
+              <td><strong>-0.1%</strong></td>
+              <td style="white-space:nowrap">✅ OK</td>
+              <td><span style="background:#E8F8EE;color:#1E7A4A;border:1px solid #1E7A4A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟢 LOW</span></td>
+            </tr><tr>
+              <td>Combined: 15% diagnosis + 10% utilisation + 5% age corruption</td>
+              <td>15%</td>
+              <td>0.257</td>
+              <td>0.233</td>
+              <td><strong>9.4%</strong></td>
+              <td style="white-space:nowrap">🟡 WARNING</td>
+              <td><span style="background:#FDF6E3;color:#C8932A;border:1px solid #C8932A;padding:3px 10px;border-radius:4px;font-weight:700;font-size:12px;">🟡 MEDIUM</span></td>
+            </tr></tbody>
+        </table>
+  </div>
+
+  <div class="section-box">
+    
+    <h2 style="font-family:Arial,sans-serif;color:#B03A2E;font-size:18px;
+               border-bottom:3px solid #B03A2E;padding-bottom:6px;margin-top:36px;">Section 7 · Top 5 High-Confidence Failure Cases</h2>
+    <p style="font-size:12px;color:#6B7280;margin-bottom:12px;">
+      The five predictions where the model was most confident AND wrong.
+      In a readmission risk workflow these represent patients incorrectly
+      assessed as low-risk who readmit within 30 days — triggering HRRP penalties.
+    </p>
+    <div style="background:#FEF0E7;border-left:5px solid #B03A2E;padding:14px 18px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px;line-height:1.75;"><strong>Rank 1 — False Positive — predicted readmission, patient did not readmit</strong> (confidence: 99.8%)<br><strong>Patient:</strong> Female, age [20-30), race: Caucasian<br><strong>Clinical profile:</strong> 19 prior inpatient stays · 13 ER visits · 9 diagnoses · 16 medications · 3 days this admission<br><strong>Predicted:</strong> READMIT &nbsp;·&nbsp; <strong>Actual:</strong> NO READMIT<br><em><strong>Governance implication:</strong> Model predicted readmission at 99.8% confidence but the patient was NOT readmitted within 30 days. High prior hospitalisation history (19 inpatient stays, 13 ER visits) triggered the model — but those factors did not translate to readmission in this case. In a care management workflow, this patient would consume intensive follow-up resources unnecessarily. Calibration failure is the root cause: a 99.8% confidence prediction should be correct ~99.8% of the time, but the Brier score shows these high-confidence predictions are systematically overconfident.</em></div><div style="background:#FEF0E7;border-left:5px solid #B03A2E;padding:14px 18px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px;line-height:1.75;"><strong>Rank 2 — False Positive — predicted readmission, patient did not readmit</strong> (confidence: 99.2%)<br><strong>Patient:</strong> Female, age [20-30), race: Caucasian<br><strong>Clinical profile:</strong> 16 prior inpatient stays · 4 ER visits · 9 diagnoses · 17 medications · 5 days this admission<br><strong>Predicted:</strong> READMIT &nbsp;·&nbsp; <strong>Actual:</strong> NO READMIT<br><em><strong>Governance implication:</strong> Model predicted readmission at 99.2% confidence but the patient was NOT readmitted within 30 days. High prior hospitalisation history (16 inpatient stays, 4 ER visits) triggered the model — but those factors did not translate to readmission in this case. In a care management workflow, this patient would consume intensive follow-up resources unnecessarily. Calibration failure is the root cause: a 99.2% confidence prediction should be correct ~99.2% of the time, but the Brier score shows these high-confidence predictions are systematically overconfident.</em></div><div style="background:#FEF0E7;border-left:5px solid #B03A2E;padding:14px 18px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px;line-height:1.75;"><strong>Rank 3 — False Positive — predicted readmission, patient did not readmit</strong> (confidence: 98.2%)<br><strong>Patient:</strong> Female, age [50-60), race: Caucasian<br><strong>Clinical profile:</strong> 11 prior inpatient stays · 16 ER visits · 9 diagnoses · 22 medications · 10 days this admission<br><strong>Predicted:</strong> READMIT &nbsp;·&nbsp; <strong>Actual:</strong> NO READMIT<br><em><strong>Governance implication:</strong> Model predicted readmission at 98.2% confidence but the patient was NOT readmitted within 30 days. High prior hospitalisation history (11 inpatient stays, 16 ER visits) triggered the model — but those factors did not translate to readmission in this case. In a care management workflow, this patient would consume intensive follow-up resources unnecessarily. Calibration failure is the root cause: a 98.2% confidence prediction should be correct ~98.2% of the time, but the Brier score shows these high-confidence predictions are systematically overconfident.</em></div><div style="background:#FEF0E7;border-left:5px solid #B03A2E;padding:14px 18px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px;line-height:1.75;"><strong>Rank 4 — False Positive — predicted readmission, patient did not readmit</strong> (confidence: 97.9%)<br><strong>Patient:</strong> Female, age [40-50), race: AfricanAmerican<br><strong>Clinical profile:</strong> 12 prior inpatient stays · 11 ER visits · 7 diagnoses · 14 medications · 3 days this admission<br><strong>Predicted:</strong> READMIT &nbsp;·&nbsp; <strong>Actual:</strong> NO READMIT<br><em><strong>Governance implication:</strong> Model predicted readmission at 97.9% confidence but the patient was NOT readmitted within 30 days. High prior hospitalisation history (12 inpatient stays, 11 ER visits) triggered the model — but those factors did not translate to readmission in this case. In a care management workflow, this patient would consume intensive follow-up resources unnecessarily. Calibration failure is the root cause: a 97.9% confidence prediction should be correct ~97.9% of the time, but the Brier score shows these high-confidence predictions are systematically overconfident.</em></div><div style="background:#FEF0E7;border-left:5px solid #B03A2E;padding:14px 18px;margin:10px 0;border-radius:0 6px 6px 0;font-size:13px;line-height:1.75;"><strong>Rank 5 — False Positive — predicted readmission, patient did not readmit</strong> (confidence: 97.7%)<br><strong>Patient:</strong> Male, age [30-40), race: Caucasian<br><strong>Clinical profile:</strong> 13 prior inpatient stays · 4 ER visits · 9 diagnoses · 14 medications · 2 days this admission<br><strong>Predicted:</strong> READMIT &nbsp;·&nbsp; <strong>Actual:</strong> NO READMIT<br><em><strong>Governance implication:</strong> Model predicted readmission at 97.7% confidence but the patient was NOT readmitted within 30 days. High prior hospitalisation history (13 inpatient stays, 4 ER visits) triggered the model — but those factors did not translate to readmission in this case. In a care management workflow, this patient would consume intensive follow-up resources unnecessarily. Calibration failure is the root cause: a 97.7% confidence prediction should be correct ~97.7% of the time, but the Brier score shows these high-confidence predictions are systematically overconfident.</em></div>
+  </div>
+
+  <div class="section-box">
+    
+    <h2 style="font-family:Arial,sans-serif;color:#0D1F3C;font-size:18px;
+               border-bottom:3px solid #0D1F3C;padding-bottom:6px;margin-top:36px;">Section 8 · Methodology</h2>
+    <ul style="font-size:13px;color:#374151;line-height:1.8;">
+      <li><strong>Dataset:</strong> UCI Diabetes 130-US Hospitals. 101,766 inpatient encounters,
+          50 features, 130 hospitals, 1999–2008. Source: Strack et al. (2014), BioMed Research
+          International. Available at UCI Machine Learning Repository.</li>
+      <li><strong>Target:</strong> early_readmission = 1 if readmitted within 30 days (&lt;30),
+          else 0. Real observed readmission outcomes — not an engineered proxy.
+          ~11.2% positive rate.</li>
+      <li><strong>Model:</strong> logistic with class_weight="balanced" (logistic) or
+          sample_weight (GBM). Features: 8 numeric clinical + 7 categorical including
+          race, gender, age band.</li>
+      <li><strong>Fairness tests:</strong> scipy chi-square on each sensitive feature.
+          Findings flagged only if p &lt; 0.05 AND |DPD| ≥ 0.05. CRITICAL if |DPD| ≥ 0.15.</li>
+      <li><strong>Robustness thresholds:</strong>
+          🟢 Safe &lt;5% F1 decay &nbsp;|&nbsp;
+          🟡 Warning 5–10% &nbsp;|&nbsp;
+          🟠 High 10–20% &nbsp;|&nbsp;
+          🔴 Danger &gt;20% F1 decay.</li>
+      <li><strong>NIST AI RMF:</strong> Voluntary framework, public domain.
+          All mappings based on NIST AI RMF v1.0 published guidance (January 2023).</li>
+      <li><strong>Regulatory context:</strong> CMS Hospital Readmissions Reduction Program
+          (HRRP) penalises hospitals for excess 30-day readmissions up to 3% of Medicare
+          payments. Title VI prohibits demographic discrimination in federally funded programs.</li>
+    </ul>
+  </div>
+
+  <div style="background:#0D1F3C;color:#A8D8EA;padding:16px 24px;border-radius:0 0 8px 8px;
+              font-size:11px;text-align:center;margin-top:8px;">
+    UCI Readmission AI Governance Audit · NIST AI RMF aligned · Generated 2026-04-27 15:13 ·
+    Dataset: UCI Diabetes 130-US Hospitals (public, zero PHI) ·
+    Independent evaluation — not a state compliance document.
+  </div>
+
+</div>
+</body>
+</html>

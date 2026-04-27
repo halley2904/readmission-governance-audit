@@ -1,0 +1,37 @@
+# Data — never commit raw or processed data
+diabetic_data.csv
+data/processed/*.parquet
+data/processed/*.pkl
+data/processed/*.png
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# Environments
+.env
+.venv
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Reports — commit only the sample HTML, not generated re-runs
+reports/*.html
+!reports/readmission_logistic.html
